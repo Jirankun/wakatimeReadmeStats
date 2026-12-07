@@ -37,12 +37,12 @@ export default async function handler(req, res) {
 
   try {
     // Credentials resolve in this order (see lib/hackatime.js):
-    // HACKATIME_API_KEY, HACKATIME_OAUTH_TOKEN (exchanged to an API key),
-    // then an explicit ?api_key= fallback. Server env always wins.
-    const hasEnvCredentials = Boolean(process.env.HACKATIME_API_KEY || process.env.HACKATIME_OAUTH_TOKEN);
+    // HACKATIME_API_KEY, then an explicit ?api_key= fallback.
+    // Server env always wins.
+    const hasEnvCredentials = Boolean(process.env.HACKATIME_API_KEY);
     const apiKey = hasEnvCredentials ? '' : (req.query.api_key || '');
     if (!hasEnvCredentials && !apiKey) {
-      throw new Error('Missing Hackatime credentials: set HACKATIME_API_KEY or HACKATIME_OAUTH_TOKEN.');
+      throw new Error('Missing Hackatime credentials: set HACKATIME_API_KEY.');
     }
 
     const themeParam = req.query.theme;

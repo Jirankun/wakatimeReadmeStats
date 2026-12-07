@@ -32,13 +32,12 @@ It pulls your latest Hackatime data and renders it as rich SVG charts you can em
    - Connect Hackatime to your editor (or import your WakaTime history)
    - Note your **username** if you have one — otherwise the API key is enough (`my`)
 
-2. **Add your Hackatime credentials to Vercel (required)**
-   - Simplest: copy your API key from https://hackatime.hackclub.com/api-key
+2. **Add your Hackatime API key to Vercel (required)**
+   - Copy your API key from https://hackatime.hackclub.com/api-key
    - In Vercel: **Project → Settings → Environment Variables**
      - **Name:** `HACKATIME_API_KEY` → **Value:** *(your API key)*
-     - Or **Name:** `HACKATIME_OAUTH_TOKEN` → **Value:** *(OAuth2 access token with the `read` scope)*
    - Save and **redeploy** so the new variable is picked up.
-   - The OAuth token is exchanged automatically for your API key, because Hackatime's WakaTime-compatible endpoints do not accept OAuth tokens. Full details, including the optional `HACKATIME_API_URL` and local setup: [docs/vercel-env.md](docs/vercel-env.md)
+   - Only an API key is supported (OAuth tokens are not accepted by Hackatime's WakaTime-compatible endpoints). Full details, including the optional `HACKATIME_API_URL` and local setup: [docs/vercel-env.md](docs/vercel-env.md)
 
 3. **Add the workflow that renders the card**
 
