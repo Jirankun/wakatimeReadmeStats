@@ -1,7 +1,6 @@
 # hackatimeReadmeStats
 <div align="center">
 
-  <!-- Ringkasan: total time, bahasa & project teratas + heatmap setahun -->
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://hackatime.zhyllanfyllah.my.id/api/hackatimeStats?components=2&component1_type=basic&component2_type=heatmap&scale=true&theme=dark_github" />
     <img src="https://hackatime.zhyllanfyllah.my.id/api/hackatimeStats?components=2&component1_type=basic&component2_type=heatmap&scale=true&theme=gray_cloud" width="720" alt="Total time, top languages, top projects and a yearly heatmap courtesy of Hackatime" />
@@ -9,7 +8,6 @@
 
   <br/><br/>
 
-  <!-- Baris 2: aktivitas mingguan + rata-rata hari | bahasa & project minggu ini -->
   <table align="center">
     <tr>
       <td>
@@ -29,7 +27,6 @@
 
   <br/>
 
-  <!-- Baris 3: all-time bahasa, all-time project, dan spedometer -->
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://hackatime.zhyllanfyllah.my.id/api/hackatimeStats?components=3&component1_type=all_langs&component1_chart_type=bar_vertical&component1_num_langs=6&component2_type=all_projs&component2_chart_type=bar_vertical&component2_num_projs=6&component3_type=spedometer&scale=true&theme=dark_github" />
     <img src="https://hackatime.zhyllanfyllah.my.id/api/hackatimeStats?components=3&component1_type=all_langs&component1_chart_type=bar_vertical&component1_num_langs=6&component2_type=all_projs&component2_chart_type=bar_vertical&component2_num_projs=6&component3_type=spedometer&scale=true&theme=gray_cloud" width="428" alt="All-time languages, all-time projects and the coding speed gauge" />
