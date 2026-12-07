@@ -2,13 +2,12 @@ import { svgContainer } from '../lib/svgContainer.js';
 import { getHeatmapCard } from '../lib/heatmapCard.js';
 import { getBasicStatsCard } from '../lib/basicStatsCard.js';
 import { getCodingActivityCard } from '../lib/codingActivityCard.js';
-import {getSpedometerCard} from '../lib/spedometerCard.js';
-import { getStarRankCard } from '../lib/starRankCard.js';
+import { getSpedometerCard } from '../lib/spedometerCard.js';
 import { getWeekdayAverageCard } from '../lib/weekdayAverageCard.js';
 import { getProjectBreakdownCard } from '../lib/projectBreakdownCard.js';
 import { getLanguageBreakdownCard } from '../lib/languageBreakdownCard.js';
 import { getAlltimeLanguagesCard } from '../lib/alltimeLanguagesCard.js';
-import {getAlltimeProjectsCard} from '../lib/alltimeProjectsCard.js';
+import { getAlltimeProjectsCard } from '../lib/alltimeProjectsCard.js';
 import { renderErrorSvg } from '../lib/utils.js';
 import 'dotenv/config';
 import fs from 'fs';
@@ -34,17 +33,17 @@ function parseComponentParams(queryString) {
 }
 
 export default async function handler(req, res) {
-  const { username, components = 1 } = req.query;
-  if (!username) return res.status(400).send('Missing username.');
+  const { username = '', components = 1 } = req.query;
 
   try {
-    const apiKey = req.query.api_key || '';
-    if (!apiKey || apiKey === '') throw new Error('Missing WAKATIME_API_KEY');
-    const githubToken = req.query.github_token || process.env.GITHUB_TOKEN || '';
-    const userDefaultSource = req.query.default_source;
-    const default_source = githubToken
-      ? (userDefaultSource ?? 'combo')
-      : 'waka';
+    // Credentials resolve in this order (see lib/hackatime.js):
+    // HACKATIME_API_KEY, HACKATIME_OAUTH_TOKEN (exchanged to an API key),
+    // then an explicit ?api_key= fallback. Server env always wins.
+    const hasEnvCredentials = Boolean(process.env.HACKATIME_API_KEY || process.env.HACKATIME_OAUTH_TOKEN);
+    const apiKey = hasEnvCredentials ? '' : (req.query.api_key || '');
+    if (!hasEnvCredentials && !apiKey) {
+      throw new Error('Missing Hackatime credentials: set HACKATIME_API_KEY or HACKATIME_OAUTH_TOKEN.');
+    }
 
     const themeParam = req.query.theme;
     let themeColors = {};
@@ -61,7 +60,6 @@ export default async function handler(req, res) {
             border_color: selected.border_color,
             title_color: selected.title_color,
             chart_color: selected.chart_color,
-            rank_color: selected.rank_color,
             logo_color: selected.logo_color,
             heatmap_color: selected.heatmap_color
           };
@@ -75,7 +73,7 @@ export default async function handler(req, res) {
 
     let count = Math.min(parseInt(components, 10), 10);
 
-    // If no specific component types were provided, apply default setup
+    // If no specific component types were provided, show the basic stats card
     let hasComponentTypes = false;
     for (let i = 1; i <= count; i++) {
       if (req.query[`component${i}_type`]) {
@@ -86,7 +84,7 @@ export default async function handler(req, res) {
 
     if (!hasComponentTypes) {
       count = 1;
-      req.query['component1_type'] = 'rank';
+      req.query['component1_type'] = 'basic';
     }
 
     if (!hasComponentTypes && !req.query.scale) {
@@ -95,25 +93,22 @@ export default async function handler(req, res) {
 
     const sharedStyles = {
       username,
-      api_key: apiKey ?? '',
+      api_key: apiKey,
       bg_color: themeColors.bg_color ?? req.query.bg_color ?? 'f8f6f3',
       title_color: themeColors.title_color ?? req.query.title_color ?? '2d2a26',
       text_color: themeColors.text_color ?? req.query.text_color ?? '5f574f',
       logo_color: themeColors.logo_color ?? req.query.logo_color ?? '7a7266',
-  
+
       font_family: req.query.font_family ?? 'Calibri',
       border_color: themeColors.border_color ?? req.query.border_color ?? 'dcd7ce',
       border_width: parseNumber(req.query.border_width, 2),
       border_radius: parseNumber(req.query.border_radius, 10),
       show_header: parseBoolean(req.query.show_header, count > 1),
       show_logo: parseBoolean(req.query.show_logo, true),
-      title_prefix: req.query.title_prefix ?? '',
-      default_source,
-      github_token: githubToken
+      title_prefix: req.query.title_prefix ?? ''
     };
 
     const svgParts = [];
-    let maxComponentWidth = 0;
 
 
     for (let i = 1; i <= count; i++) {
@@ -135,19 +130,7 @@ export default async function handler(req, res) {
       }
       if (!componentOptions.type) continue;
 
-      if (!componentOptions.mode && req.query.mode) {
-        componentOptions.mode = req.query.mode;
-      }
-
       const type = componentOptions.type;
-
-      let componentDefaultSource = componentOptions.default_source ?? default_source;
-      if (!githubToken) {
-        componentDefaultSource = 'waka';
-      } else if (type === 'rank' && componentDefaultSource === 'combo') {
-        componentDefaultSource = 'github';
-      }
-      componentOptions.default_source = componentDefaultSource;
 
       try {
         let result;
@@ -159,7 +142,6 @@ export default async function handler(req, res) {
             hide_total_time: parseBoolean(componentOptions.hide_total_time, false),
             hide_languages: parseBoolean(componentOptions.hide_languages, false),
             hide_projects: parseBoolean(componentOptions.hide_projects, false),
-            hide_operating_systems: parseBoolean(componentOptions.hide_operating_systems, false),
             hide_most_active_day: parseBoolean(componentOptions.hide_most_active_day, false)
           });
         } else if (type === 'heatmap') {
@@ -289,14 +271,6 @@ export default async function handler(req, res) {
             custom_emojis: componentOptions.custom_emojis ?? '',
             show_high_score: componentOptions.show_high_score ?? true
           });
-        } else if (type === 'rank') {
-          result = await getStarRankCard({
-            ...sharedStyles,
-            ...componentOptions,
-            rank_color: componentOptions.rank_color ?? themeColors.rank_color ?? '#9c8f80',
-            hide_title: parseBoolean(componentOptions.hide_title, false),
-            show_icons: parseBoolean(componentOptions.show_icons ?? req.query.show_icons, true),
-          });
         } else {
           svgParts.push({
             content: `<text x="20" y="20" fill="red">Invalid component type: ${type}</text>`,
@@ -309,9 +283,6 @@ export default async function handler(req, res) {
           ...result,
           type // <- pass the type from componentOptions
         });
-        if (result.width) {
-          maxComponentWidth = Math.max(maxComponentWidth, result.width);
-        }
       } catch (err) {
         console.error(`Component ${i} (${type}) error:`, err.message || err);
 
@@ -357,7 +328,6 @@ export default async function handler(req, res) {
 
     const finalSvg = svgContainer({
       ...sharedStyles,
-      width: Math.max(sharedStyles.width, maxComponentWidth),
       components: svgParts,
       scale,
       title_scale_value,
@@ -370,7 +340,7 @@ export default async function handler(req, res) {
   } catch (err) {
     console.error("Server error:", err.message || err);
     const errorSvg = renderErrorSvg({
-      title: 'WakaTime Error',
+      title: 'Hackatime Error',
       message: err.message || 'Unknown error occurred.',
       width: 520,
       height: 120,

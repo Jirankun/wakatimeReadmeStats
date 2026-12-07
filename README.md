@@ -8,11 +8,12 @@
 ## What is wakatimeReadmeStats?
 
 `wakatimeReadmeStats` lets you showcase pretty, customizable coding activity cards in your GitHub README.  
-It pulls your latest WakaTime data and renders it as rich SVG charts you can embed directly using GitHub Actions.
+It pulls your latest Hackatime data and renders it as rich SVG charts you can embed directly using GitHub Actions.
 
 ## Table of Contents
 
 - [Quick Setup](#quick-setup)
+- [Vercel environment variables](docs/vercel-env.md)
 - [Formatting Examples](#formatting-examples)
 - [Troubleshooting](#troubleshooting)
 - [Themes](#themes)
@@ -26,35 +27,29 @@ It pulls your latest WakaTime data and renders it as rich SVG charts you can emb
   <img src="https://drive.google.com/uc?export=view&id=19uzZJNvf0ZplFIJhzFBMlDRLBYd5BlFJ" alt="Video Thumbnail" height="400"/>
 </a>
 
-1. **Create a WakaTime account**
-   - Sign up: https://wakatime.com/signup
-   - Set your profile to **public** and note your **username**
-   - Connect WakaTime to your IDE
+1. **Create a Hackatime account**
+   - Sign up: https://hackatime.hackclub.com
+   - Connect Hackatime to your editor (or import your WakaTime history)
+   - Note your **username** if you have one — otherwise the API key is enough (`my`)
 
-2. **Add your WakaTime API key (required)**
-   - Copy your API key: https://wakatime.com/settings/account
-   - In your GitHub repo:
-     - **Settings → Secrets and variables → Actions → New repository secret**
-     - **Name:** `WAKATIME_API_KEY`
-     - **Value:** *(your API key)*
+2. **Add your Hackatime credentials to Vercel (required)**
+   - Simplest: copy your API key from https://hackatime.hackclub.com/api-key
+   - In Vercel: **Project → Settings → Environment Variables**
+     - **Name:** `HACKATIME_API_KEY` → **Value:** *(your API key)*
+     - Or **Name:** `HACKATIME_OAUTH_TOKEN` → **Value:** *(OAuth2 access token with the `read` scope)*
+   - Save and **redeploy** so the new variable is picked up.
+   - The OAuth token is exchanged automatically for your API key, because Hackatime's WakaTime-compatible endpoints do not accept OAuth tokens. Full details, including the optional `HACKATIME_API_URL` and local setup: [docs/vercel-env.md](docs/vercel-env.md)
 
-3. **Set up a GitHub token (recommended)**
-
-   **Option A — Built-in token (recommended, no setup required)**  
-   GitHub Actions automatically provides `secrets.GITHUB_TOKEN`.  
-   Ensure your workflow includes:
-   ```yml
-   permissions:
-     contents: write
+3. **Add the workflow that renders the card**
 
 <details>
 <summary>Copy/Paste-Ready Example</summary>
 <br/>
-  
-**Note:** if your WakaTime and GitHub usernames are different, replace ```"$GITHUB_ACTOR"``` in the URL with your actual WakaTime username.
+
+**Note:** `username` is optional. Leave it out to use the account that owns the API key. If you pass one, use your Hackatime username, Slack ID, or numeric user ID.
 
 ```yml
-name: Update WakaTime Stats SVG
+name: Update Hackatime Stats SVG
 
 on:
   schedule:
@@ -73,13 +68,11 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Generate SVG from Vercel API
-        env:
-          WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           mkdir -p wakatime
-          curl -fsSL "https://wakatime-readme-stats.vercel.app/api/wakatimeStats?username=$GITHUB_ACTOR&api_key=$WAKATIME_API_KEY&github_token=$GITHUB_TOKEN" \
+          # The API key lives in Vercel env vars, not in this workflow.
+          curl -fsSL "https://wakatime-readme-stats.vercel.app/api/wakatimeStats" \
             -o wakatime/stats.svg
 
       - name: Bump README cache-buster for wakatime/stats.svg (daily)
@@ -100,14 +93,14 @@ jobs:
           git add wakatime/stats.svg README.md
           git diff --cached --quiet && echo "No changes" && exit 0
 
-          git commit -m "Update WakaTime stats SVG (cache-bust v=$(date -u +%Y%m%d))"
+          git commit -m "Update Hackatime stats SVG (cache-bust v=$(date -u +%Y%m%d))"
           git push
 ```
 </details>
 
 4. **Add the Stats Card to your README**
    - Add this to your readme: ```md <img src="wakatime/stats.svg?v=1" height="300"/>```
-   - To update immediately, navigate to actions -> Update WakaTime Stats SVG (or other name used) -> Run Workflow and click **Run Now**.
+   - To update immediately, navigate to actions -> Update Hackatime Stats SVG (or other name used) -> Run Workflow and click **Run Now**.
    - If you’re using a profile README (<username>/<username> repo), put the workflow in that repo (the same place as the README being edited).
 
 ## Formatting Examples
@@ -116,29 +109,21 @@ The card can be customized by changing the curl command in your GitHub actions w
 
 ### Basic URL
 ```
-https://wakatime-readme-stats.vercel.app/api/wakatimeStats?username=your_wakatime_username&api_key=your_api_key&github_token=your_github_token
+https://wakatime-readme-stats.vercel.app/api/wakatimeStats
 ```
 <div align="center">
-  <img src="static/basicGithub.svg" width="300"/>
   <img src="static/basic.svg" width="300"/><br/>
-
-  <sub>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Basic (`&component1_mode=level`)</sub>
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <sub>add `&component1_default_source=waka`</sub>
+  <sub>Default card (`basic`)</sub>
 </div>
 
-<br/>
+> The API key comes from the `HACKATIME_API_KEY` environment variable in Vercel (see [docs/vercel-env.md](docs/vercel-env.md)). With no `componentX_type`, the card defaults to `basic`. Add `&username=...` only when you want to read another Hackatime account (public stats lookup must be enabled).
 
-<div align="center">
-  <img src="static/statsGithub.svg" width="300"/>
-  <img src="static/progressGithub.svg" width="300"/><br/>
+### Hackatime data notes
 
-  <sub>add `&component1_mode=stats`</sub>
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <sub>&nbsp;&nbsp;&nbsp;add `&component1_mode=progress`</sub>
-</div>
-
-> Heads up: Without `github_token`, all cards force `default_source=waka` and (shared and per-component) and `mode=level` on rank card. With a `github_token`, shared and per-component defaults are `combo` unless you override them. Star Rank treats `combo` as GitHub when a token exists, and as WakaTime when it doesn't.
+- `basic` shows Total Time, Daily Average, Top Languages, Top Projects, and Most Active Day. Hackatime's authenticated API does not expose operating systems, so there is no Top OS row.
+- `heatmap`, `weekly_avg`, and Most Active Day are derived from Hackatime's daily summaries, because WakaTime's `insights` endpoints do not exist here.
+- `weekly_langs` makes one stats request per day; the other cards use a single summaries request.
+- `spedometer` does not use global leader ranks: `easy`/`medium`/`hard` scale against your daily average, `self` against your best day.
 
 ### Full URL (Multiple Components + Styling + Scaling)
 
@@ -157,8 +142,8 @@ https://wakatime-readme-stats.vercel.app/api/wakatimeStats?username=your_wakatim
 
 ## Troubleshooting
 
-- **No output?** Make sure your WakaTime profile and GitHub repository are **public**
-- **URL broken?** Check your `username` and `WAKATIME_API_KEY`
+- **No output?** Make sure your Hackatime account has activity. If you pass `username`, public stats lookup must be enabled for that account.
+- **URL broken?** Check your `HACKATIME_API_KEY` (and `username`, if you pass one)
 - **Not updating?** Trigger a manual update via GitHub Actions, or append `?v=1` to the image URL on your readme to bypass cache.
 - **Still seeing old data?** Add a unique query string to the image URL on your readme, like `?timestamp=<some-value>` to force a fresh load.
 - **SVG not committed?** Make sure your `.gitignore` doesn't exclude the `wakatime/` folder or `*.svg` files.
@@ -275,7 +260,6 @@ https://wakatime-readme-stats.vercel.app/api/wakatimeStats?username=your_wakatim
 <div align="center">
   <img src="static/types/weekly_bar.svg" alt="TO USE ADD THIS (CAN CHANGE NUMBERS AS NEEDED): &components=1&component1_type=weekly&component1_chart_type=bar" width="250"/>
   <img src="static/types/weekly_avg_bar.svg" alt="TO USE ADD THIS (CAN CHANGE NUMBERS AS NEEDED): &components=1&component1_type=weekly_avg&component1_chart_type=bar" width="250"/>
-  <img src="static/types/rank.svg" alt="TO USE ADD THIS (CAN CHANGE NUMBERS AS NEEDED): &components=1&component1_type=rank" width="250"/>
 </div>
 
 <div align="center">
@@ -297,7 +281,6 @@ https://wakatime-readme-stats.vercel.app/api/wakatimeStats?username=your_wakatim
       <div>• basic (row1, col2)</div>
       <div>• weekly (row2, col1)</div>
       <div>• weekly_avg (row2, col2)</div>
-      <div>• rank (row2, col3)</div>
       <div>• weekly_langs (row3, col1)</div>
       <div>• weekly_projs (row3, col2)</div>
       <div>• all_projs (row3, col3)</div>
@@ -350,19 +333,19 @@ https://wakatime-readme-stats.vercel.app/api/wakatimeStats?username=your_wakatim
 
 | **Parameter**            | **Components**         | **Value**            | **Description**                                                                 | **Example**                         |
 |--------------------------|------------------------|----------------------|---------------------------------------------------------------------------------|-------------------------------------|
-| `username`               | All                    | `string`             | **Required**. Your WakaTime username (from your WakaTime profile URL).          | `username=yourname`               |
-| `default_source`         | All / per-component    | `waka` / `github` / `combo` (default: `waka` without `github_token`, `combo` with one) | Chooses data source. No token: everything uses `waka`. With a token: default is `combo` (Waka/GitHub blend where supported). Star Rank does not support `combo` and will use GitHub when a token is present, WakaTime otherwise. | `default_source=waka` / `component1_default_source=combo` |
+| `username`               | All                    | `string`             | Optional. Hackatime username, Slack ID, or numeric user ID. Omit it to use the account that owns the API key (`my`). | `username=yourname`               |
+| `api_key`                | All                    | string               | Fallback for local/one-off use. Ignored when `HACKATIME_API_KEY` is set in Vercel. Prefer the environment variable. | `api_key=your_key`                |
 | `theme`                  | All                    | `string`             | Color theme for all card colors.                                                | `theme=teal_neon`                 |
 | `bg_color`               | All                    | hex color            | Background color of the SVG card.                                               | `bg_color=ffffff`                 |
 | `title_color`            | All                    | hex color            | Color of the title text.                                                        | `title_color=000000`              |
 | `text_color`             | All                    | hex color            | Color of all other text.                                                        | `text_color=333333`               |
-| `logo_color`             | All                    | hex color            | Color used to fill the WakaTime logo.                                           | `logo_color=a68b2c`               |
+| `logo_color`             | All                    | hex color            | Color used to fill the header mark.                                             | `logo_color=a68b2c`               |
 | `font_family`            | All                    | string               | Font used across the card.                                                      | `font_family=Fira Code`           |
 | `border_color`           | All                    | hex color            | Color of the outer border.                                                      | `border_color=cccccc`             |
 | `border_width`           | All                    | number (px)          | Border thickness in pixels.                                                     | `border_width=2`                  |
 | `border_radius`          | All                    | number (px)          | Rounded border radius.                                                          | `border_radius=10`                |
 | `show_header`            | All                    | `true` / `false`     | Toggle the top header (logo + title). Default is `false` when only 1 component, otherwise `true`. | `show_header=false`               |
-| `show_logo`              | All                    | `true` / `false`     | Whether to show the WakaTime logo.                                              | `show_logo=true`                  |
+| `show_logo`              | All                    | `true` / `false`     | Whether to show the header mark.                                                | `show_logo=true`                  |
 | `title_prefix`           | All                    | string               | Prefix text for the title.                                                      | `title_prefix=My`                 |
 | `title_scale_value`      | All                    | decimal              | Scales the title block width (relative to the widest component).                | `title_scale_value=0.8`           |
 | `scale`                  | All                    | `true` / `false`     | Whether to auto-scale all components to the same width.                         | `scale=true`                      |
@@ -372,7 +355,7 @@ https://wakatime-readme-stats.vercel.app/api/wakatimeStats?username=your_wakatim
 
 | **Parameter**            | **Components**                          | **Value**                     | **Description**                                                                 | **Example**                          |
 |--------------------------|-----------------------------------------|-------------------------------|---------------------------------------------------------------------------------|--------------------------------------|
-| `type`                   | All                 | `basic`, `heatmap`, `rank`, `spedometer`, `weekly`, `weekly_avg`, `weekly_langs`, `weekly_projs`, `all_langs`, `all_projs`      | Specifies which card to render.                                                | `component1_type=weekly_avg`        |
+| `type`                   | All                 | `basic`, `heatmap`, `spedometer`, `weekly`, `weekly_avg`, `weekly_langs`, `weekly_projs`, `all_langs`, `all_projs`      | Specifies which card to render.                                                | `component1_type=weekly_avg`        |
 | `chart_type`             | `weekly`, `weekly_avg`, `weekly_langs`, `weekly_projs`, `all_langs`, `all_projs` | `bar`, `bar_vertical`, `line`, `area`, `radar`, `bubble`, `donut`, `spiral` → See notes below for compatibility.  | Chart visualization style.                                          | `component1_chart_type=radar`       |
 | `chart_color`            | Same as above                          | hex color                     | Color of bars/lines in charts.                                                 | `component1_chart_color=fcf9f2`      |
 | `chart_curved_line`      | Same as above                          | `true` / `false`              | Enables curved line chart if applicable.                                       | `component1_chart_curved_line=true`  |
@@ -383,17 +366,7 @@ https://wakatime-readme-stats.vercel.app/api/wakatimeStats?username=your_wakatim
 | `y_axis`, `y_axis_label` | Most bar charts                        | `true` / `false`              | Controls Y-axis visibility and label.                                          | `component1_y_axis=true`            |
 | `num_langs`, `num_projs` | `all_langs`, `all_projs`               | integer                        | How many top items to show.                                                    | `component2_num_langs=5`            |
 | `heatmap_color`          | `heatmap`                              | hex color                     | Color of the heatmap blocks.                                                   | `component3_heatmap_color=fcf9f2`    |
-| `rank_color`             | `rank`                                 | hex color                     | Color of the rank highlight.                                                   | `component2_rank_color=ffcc00`       |
-| `hide_github_contributions` | `basic` (GitHub/combo)              | `true` / `false`              | Hide GitHub total contributions line.                                         | `component1_hide_github_contributions=true` |
-| `hide_github_commits`    | `basic` (GitHub/combo)                 | `true` / `false`              | Hide GitHub commits line.                                                      | `component1_hide_github_commits=true` |
-| `hide_github_prs`        | `basic` (GitHub/combo)                 | `true` / `false`              | Hide GitHub pull requests line.                                               | `component1_hide_github_prs=true` |
-| `hide_github_issues`     | `basic` (GitHub/combo)                 | `true` / `false`              | Hide GitHub issues line.                                                      | `component1_hide_github_issues=true` |
-| `hide_github_reviews`    | `basic` (GitHub/combo)                 | `true` / `false`              | Hide GitHub reviews line.                                                     | `component1_hide_github_reviews=true` |
-| `hide_github_stars`      | `basic` (GitHub/combo)                 | `true` / `false`              | Hide GitHub stars line.                                                       | `component1_hide_github_stars=true` |
-| `hide_github_followers`  | `basic` (GitHub/combo)                 | `true` / `false`              | Hide GitHub followers line.                                                   | `component1_hide_github_followers=true` |
-| `mode`                   | `rank`                                 | `level` (default), `stats`, `progress` | Switch right-hand display: `level` shows tier/progress, `stats` shows GitHub inputs, `progress` shows how many more of each stat are needed for the next tier (GitHub only). If `default_source=waka`, non-`level` modes fall back to `level`. | `component1_mode=stats` |
-| `show_icons`             | `rank`                                 | `true` / `false`              | Show colored icons beside rank stats/progress rows.                           | `component1_show_icons=true` |
-| `difficulty`             | `spedometer`                           | `self`, `easy`, `medium`, `hard`      | Difficulty range for spedometer gauge.                                         | `component1_difficulty=medium`       |
+| `difficulty`             | `spedometer`                           | `self`, `easy`, `medium`, `hard`      | Gauge scale. Hackatime has no global leader ranks, so `easy`/`medium`/`hard` all scale against your daily average; `self` scales against your best day. | `component1_difficulty=medium`       |
 | `label_type`             | `spedometer`                           | `standard`, `emoji`, `game`, `emojiStandard`, `emojiGame`, `customEmoji`, `customEmojiStandard`, `customEmojiGame`           | How labels are shown above the gauge.                                          | `component1_label_type=emojiGame`        |
 | `custom_emojis`          | `spedometer`                           | 5 emojis string                  | Used when label_type includes customEmoji variations.                                 | `component1_custom_emojis=🐢🐇🚀🔥👑`    |
 | `show_high_score`        | `spedometer`                           | `true` / `false`              | Whether to show your highest speed value.                                      | `component1_show_high_score=true`    |
