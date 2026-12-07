@@ -65,7 +65,7 @@ npx vercel env rm HACKATIME_API_KEY production
 ## Verifikasi setelah deploy
 
 ```bash
-curl -fsSL "https://<project-kamu>.vercel.app/api/wakatimeStats" -o stats.svg
+curl -fsSL "https://<project-kamu>.vercel.app/api/hackatimeStats" -o stats.svg
 head -c 120 stats.svg   # harus mulai dengan <svg
 ```
 

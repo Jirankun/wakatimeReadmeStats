@@ -71,7 +71,7 @@ export default async function handler(req, res) {
       }
     }
 
-    let count = Math.min(parseInt(components, 10), 10);
+    let count = Math.min(Math.max(parseNumber(components, 1), 1), 10);
 
     // If no specific component types were provided, show the basic stats card
     let hasComponentTypes = false;
@@ -269,7 +269,7 @@ export default async function handler(req, res) {
             label_type: componentOptions.label_type ?? 'standard',
             chart_color: componentOptions.chart_color ?? themeColors.chart_color ?? '#9c8f80',
             custom_emojis: componentOptions.custom_emojis ?? '',
-            show_high_score: componentOptions.show_high_score ?? true
+            show_high_score: parseBoolean(componentOptions.show_high_score, true)
           });
         } else {
           svgParts.push({

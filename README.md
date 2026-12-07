@@ -1,13 +1,47 @@
-# wakatimeReadmeStats
+# hackatimeReadmeStats
 <div align="center">
-  <img src="https://github.com/LauraAllObe/wakatimeReadmeStats/blob/main/static/cardGif1.gif" width="250"/>
-  <img src="https://github.com/LauraAllObe/wakatimeReadmeStats/blob/main/static/cardGif2.gif" width="250"/>
-  <img src="https://github.com/LauraAllObe/wakatimeReadmeStats/blob/main/static/cardGif3.gif" width="250"/>
+
+  <!-- Ringkasan: total time, bahasa & project teratas + heatmap setahun -->
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://hackatime.zhyllanfyllah.my.id/api/hackatimeStats?components=2&component1_type=basic&component2_type=heatmap&scale=true&theme=dark_github" />
+    <img src="https://hackatime.zhyllanfyllah.my.id/api/hackatimeStats?components=2&component1_type=basic&component2_type=heatmap&scale=true&theme=gray_cloud" width="720" alt="Total time, top languages, top projects and a yearly heatmap courtesy of Hackatime" />
+  </picture>
+
+  <br/><br/>
+
+  <!-- Baris 2: aktivitas mingguan + rata-rata hari | bahasa & project minggu ini -->
+  <table align="center">
+    <tr>
+      <td>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="https://hackatime.zhyllanfyllah.my.id/api/hackatimeStats?components=2&component1_type=weekly&component2_type=weekly_avg&component2_chart_type=radar&scale=true&theme=dark_github" />
+          <img src="https://hackatime.zhyllanfyllah.my.id/api/hackatimeStats?components=2&component1_type=weekly&component2_type=weekly_avg&component2_chart_type=radar&scale=true&theme=gray_cloud" width="363" alt="Daily coding activity this week and the weekday average radar chart" />
+        </picture>
+      </td>
+      <td>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="https://hackatime.zhyllanfyllah.my.id/api/hackatimeStats?components=2&component1_type=weekly_langs&component2_type=weekly_projs&scale=true&theme=dark_github" />
+          <img src="https://hackatime.zhyllanfyllah.my.id/api/hackatimeStats?components=2&component1_type=weekly_langs&component2_type=weekly_projs&scale=true&theme=gray_cloud" width="433" alt="Languages and projects worked on this week" />
+        </picture>
+      </td>
+    </tr>
+  </table>
+
+  <br/>
+
+  <!-- Baris 3: all-time bahasa, all-time project, dan spedometer -->
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://hackatime.zhyllanfyllah.my.id/api/hackatimeStats?components=3&component1_type=all_langs&component1_chart_type=bar_vertical&component1_num_langs=6&component2_type=all_projs&component2_chart_type=bar_vertical&component2_num_projs=6&component3_type=spedometer&scale=true&theme=dark_github" />
+    <img src="https://hackatime.zhyllanfyllah.my.id/api/hackatimeStats?components=3&component1_type=all_langs&component1_chart_type=bar_vertical&component1_num_langs=6&component2_type=all_projs&component2_chart_type=bar_vertical&component2_num_projs=6&component3_type=spedometer&scale=true&theme=gray_cloud" width="428" alt="All-time languages, all-time projects and the coding speed gauge" />
+  </picture>
+
 </div>
 
-## What is wakatimeReadmeStats?
+<p align="center"><sub>Live demo from <a href="https://hackatime.zhyllanfyllah.my.id/api/hackatimeStats">hackatime-readme-stats-six.vercel.app</a> — switch GitHub between light and dark mode to see both variants.</sub></p>
 
-`wakatimeReadmeStats` lets you showcase pretty, customizable coding activity cards in your GitHub README.  
+## What is hackatimeReadmeStats?
+
+`hackatimeReadmeStats` lets you showcase pretty, customizable coding activity cards in your GitHub README.  
 It pulls your latest Hackatime data and renders it as rich SVG charts you can embed directly using GitHub Actions.
 
 ## Table of Contents
@@ -23,13 +57,10 @@ It pulls your latest Hackatime data and renders it as rich SVG charts you can em
 - [All Component-Specific Parameters](#all-component-specific-parameters)
 
 ## Quick Setup
-<a href="https://youtu.be/JtDCl90kVt8" target="_blank" rel="noopener noreferrer">
-  <img src="https://drive.google.com/uc?export=view&id=19uzZJNvf0ZplFIJhzFBMlDRLBYd5BlFJ" alt="Video Thumbnail" height="400"/>
-</a>
 
 1. **Create a Hackatime account**
    - Sign up: https://hackatime.hackclub.com
-   - Connect Hackatime to your editor (or import your WakaTime history)
+   - Connect Hackatime to your editor (or import your coding history)
    - Note your **username** if you have one — otherwise the API key is enough (`my`)
 
 2. **Add your Hackatime API key to Vercel (required)**
@@ -37,7 +68,7 @@ It pulls your latest Hackatime data and renders it as rich SVG charts you can em
    - In Vercel: **Project → Settings → Environment Variables**
      - **Name:** `HACKATIME_API_KEY` → **Value:** *(your API key)*
    - Save and **redeploy** so the new variable is picked up.
-   - Only an API key is supported (OAuth tokens are not accepted by Hackatime's WakaTime-compatible endpoints). Full details, including the optional `HACKATIME_API_URL` and local setup: [docs/vercel-env.md](docs/vercel-env.md)
+   - Only an API key is supported (OAuth tokens are not accepted by Hackatime API endpoints). Full details, including the optional `HACKATIME_API_URL` and local setup: [docs/vercel-env.md](docs/vercel-env.md)
 
 3. **Add the workflow that renders the card**
 
@@ -69,19 +100,19 @@ jobs:
       - name: Generate SVG from Vercel API
         run: |
           set -euo pipefail
-          mkdir -p wakatime
+          mkdir -p hackatime
           # The API key lives in Vercel env vars, not in this workflow.
-          curl -fsSL "https://wakatime-readme-stats.vercel.app/api/wakatimeStats" \
-            -o wakatime/stats.svg
+          curl -fsSL "https://hackatime.zhyllanfyllah.my.id/api/hackatimeStats" \
+            -o hackatime/stats.svg
 
-      - name: Bump README cache-buster for wakatime/stats.svg (daily)
+      - name: Bump README cache-buster for hackatime/stats.svg (daily)
         run: |
           set -euo pipefail
 
           V="$(date -u +%Y%m%d)"  # changes once per day
 
-          sed -i -E "s#(wakatime/stats\.svg)\?v=[0-9]+#\1?v=$V#g" README.md
-          sed -i -E "s#(wakatime/stats\.svg)(\"|')#\1?v=$V\2#g" README.md
+          sed -i -E "s#(hackatime/stats\.svg)\?v=[0-9]+#\1?v=$V#g" README.md
+          sed -i -E "s#(hackatime/stats\.svg)(\"|')#\1?v=$V\2#g" README.md
 
       - name: Commit changes to repo
         run: |
@@ -89,7 +120,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-          git add wakatime/stats.svg README.md
+          git add hackatime/stats.svg README.md
           git diff --cached --quiet && echo "No changes" && exit 0
 
           git commit -m "Update Hackatime stats SVG (cache-bust v=$(date -u +%Y%m%d))"
@@ -98,7 +129,7 @@ jobs:
 </details>
 
 4. **Add the Stats Card to your README**
-   - Add this to your readme: ```md <img src="wakatime/stats.svg?v=1" height="300"/>```
+   - Add this to your readme: ```md <img src="hackatime/stats.svg?v=1" height="300"/>```
    - To update immediately, navigate to actions -> Update Hackatime Stats SVG (or other name used) -> Run Workflow and click **Run Now**.
    - If you’re using a profile README (<username>/<username> repo), put the workflow in that repo (the same place as the README being edited).
 
@@ -108,26 +139,22 @@ The card can be customized by changing the curl command in your GitHub actions w
 
 ### Basic URL
 ```
-https://wakatime-readme-stats.vercel.app/api/wakatimeStats
+https://hackatime.zhyllanfyllah.my.id/api/hackatimeStats
 ```
-<div align="center">
-  <img src="static/basic.svg" width="300"/><br/>
-  <sub>Default card (`basic`)</sub>
-</div>
 
 > The API key comes from the `HACKATIME_API_KEY` environment variable in Vercel (see [docs/vercel-env.md](docs/vercel-env.md)). With no `componentX_type`, the card defaults to `basic`. Add `&username=...` only when you want to read another Hackatime account (public stats lookup must be enabled).
 
 ### Hackatime data notes
 
 - `basic` shows Total Time, Daily Average, Top Languages, Top Projects, and Most Active Day. Hackatime's authenticated API does not expose operating systems, so there is no Top OS row.
-- `heatmap`, `weekly_avg`, and Most Active Day are derived from Hackatime's daily summaries, because WakaTime's `insights` endpoints do not exist here.
+- `heatmap`, `weekly_avg`, and Most Active Day are derived from Hackatime's daily summaries, because Hackatime has no `insights` endpoint.
 - `weekly_langs` makes one stats request per day; the other cards use a single summaries request.
 - `spedometer` does not use global leader ranks: `easy`/`medium`/`hard` scale against your daily average, `self` against your best day.
 
 ### Full URL (Multiple Components + Styling + Scaling)
 
 ```
-https://wakatime-readme-stats.vercel.app/api/wakatimeStats?username=your_wakatime_username&api_key=your_api_key
+https://hackatime.zhyllanfyllah.my.id/api/hackatimeStats?username=your_hackatime_username&api_key=your_api_key
 &components=2
 &title_prefix=_____%27s&border_width=2&border_radius=10&scale=true
 &bg_color=e6ddd8&title_color=fcf9f2&text_color=997967&logo_color=fcf9f2&border_color=ab8c7b
@@ -137,192 +164,56 @@ https://wakatime-readme-stats.vercel.app/api/wakatimeStats?username=your_wakatim
 ```
 *Remember to remove spaces and newlines*
 
-<img src="static/example.svg" width="450"/>
-
 ## Troubleshooting
 
 - **No output?** Make sure your Hackatime account has activity. If you pass `username`, public stats lookup must be enabled for that account.
 - **URL broken?** Check your `HACKATIME_API_KEY` (and `username`, if you pass one)
 - **Not updating?** Trigger a manual update via GitHub Actions, or append `?v=1` to the image URL on your readme to bypass cache.
 - **Still seeing old data?** Add a unique query string to the image URL on your readme, like `?timestamp=<some-value>` to force a fresh load.
-- **SVG not committed?** Make sure your `.gitignore` doesn't exclude the `wakatime/` folder or `*.svg` files.
+- **SVG not committed?** Make sure your `.gitignore` doesn't exclude the `hackatime/` folder or `*.svg` files.
 
 ## Optional for Customization
 
 ### Themes
 
-<div align="center">
-  <img src="static/color_themes/mocha_pink.svg" alt="TO USE ADD THIS: &theme=mocha_pink" width="250"/>
-  <img src="static/color_themes/latte_red.svg" alt="TO USE ADD THIS: &theme=latte_red" width="250"/>
-  <img src="static/color_themes/icy_indigo.svg" alt="TO USE ADD THIS: &theme=icy_indigo" width="250"/>
-</div>
+Add `&theme=<name>` to the URL. The default palette is `gray_cloud` for light mode and `dark_github` for dark mode in the showcase above.
 
-<div align="center">
-  <img src="static/color_themes/storm_blue.svg" alt="TO USE ADD THIS: &theme=storm_blue" width="250"/>
-  <img src="static/color_themes/sky_blue.svg" alt="TO USE ADD THIS: &theme=sky_blue" width="250"/>
-  <img src="static/color_themes/sunlight_gold.svg" alt="TO USE ADD THIS: &theme=sunlight_gold" width="250"/>
-</div>
-
-<div align="center">
-  <img src="static/color_themes/fresh_green.svg" alt="TO USE ADD THIS: &theme=fresh_green" width="250"/>
-  <img src="static/color_themes/soft_rose.svg" alt="TO USE ADD THIS: &theme=soft_rose" width="250"/>
-  <img src="static/color_themes/neutral_cyan.svg" alt="TO USE ADD THIS: &theme=neutral_cyan" width="250"/>
-</div>
-
-<div align="center">
-  <img src="static/color_themes/amber_cream.svg" alt="TO USE ADD THIS: &theme=amber_cream" width="250"/>
-  <img src="static/color_themes/nature_green.svg" alt="TO USE ADD THIS: &theme=nature_green" width="250"/>
-  <img src="static/color_themes/cherry_blossom.svg" alt="TO USE ADD THIS: &theme=cherry_blossom" width="250"/>
-</div>
-
-<div align="center">
-  <img src="static/color_themes/ocean_mist.svg" alt="TO USE ADD THIS: &theme=ocean_mist" width="250"/>
-  <img src="static/color_themes/lime_leaf.svg" alt="TO USE ADD THIS: &theme=lime_leaf" width="250"/>
-  <img src="static/color_themes/pastel_pink.svg" alt="TO USE ADD THIS: &theme=pastel_pink" width="250"/>
-</div>
-
-<div align="center">
-  <img src="static/color_themes/lavender_dream.svg" alt="TO USE ADD THIS: &theme=lavender_dream" width="250"/>
-  <img src="static/color_themes/gray_cloud.svg" alt="TO USE ADD THIS: &theme=gray_cloud" width="250"/>
-  <img src="static/color_themes/frost_steel.svg" alt="TO USE ADD THIS: &theme=frost_steel" width="250"/>
-</div>
-
-<div align="center">
-  <img src="static/color_themes/earth_brown.svg" alt="TO USE ADD THIS: &theme=earth_brown" width="250"/>
-  <img src="static/color_themes/royal_violet.svg" alt="TO USE ADD THIS: &theme=royal_violet" width="250"/>
-  <img src="static/color_themes/lemon_glow.svg" alt="TO USE ADD THIS: &theme=lemon_glow" width="250"/>
-</div>
-
-<div align="center">
-  <img src="static/color_themes/arctic_wave.svg" alt="TO USE ADD THIS: &theme=arctic_wave" width="250"/>
-  <img src="static/color_themes/spicy_coral.svg" alt="TO USE ADD THIS: &theme=spicy_coral" width="250"/>
-  <img src="static/color_themes/berry_grape.svg" alt="TO USE ADD THIS: &theme=berry_grape" width="250"/>
-</div>
-
-<div align="center">
-  <img src="static/color_themes/midnight_violet.svg" alt="TO USE ADD THIS: &theme=midnight_violet" width="250"/>
-  <img src="static/color_themes/teal_neon.svg" alt="TO USE ADD THIS: &theme=teal_neon" width="250"/>
-  <img src="static/color_themes/dark_github.svg" alt="TO USE ADD THIS: &theme=dark_github" width="250"/>
-</div>
-
-<div align="center">
-  <img src="static/color_themes/classic_monokai.svg" alt="TO USE ADD THIS: &theme=classic_monokai" width="250"/>
-  <img src="static/color_themes/cyber_aqua.svg" alt="TO USE ADD THIS: &theme=cyber_aqua" width="250"/>
-  <img src="static/color_themes/warm_graphite.svg" alt="TO USE ADD THIS: &theme=warm_graphite" width="250"/>
-</div>
-
-<div align="center"> 
-  <details>
-    <summary>Name key for themes</summary>
-    <div style="text-align: left; display: inline-block;">
-      <div>• mocha_pink (row1, col1)</div>
-      <div>• latte_red (row1, col2)</div>
-      <div>• icy_indigo (row1, col3)</div>
-      <div>• storm_blue (row2, col1)</div>
-      <div>• sky_blue (row2, col2)</div>
-      <div>• sunlight_gold (row2, col3)</div>
-      <div>• fresh_green (row3, col1)</div>
-      <div>• soft_rose (row3, col2)</div>
-      <div>• neutral_cyan (row3, col3)</div>
-      <div>• amber_cream (row4, col1)</div>
-      <div>• nature_green (row4, col2)</div>
-      <div>• cherry_blossom (row4, col3)</div>
-      <div>• ocean_mist (row5, col1)</div>
-      <div>• lime_leaf (row5, col2)</div>
-      <div>• pastel_pink (row5, col3)</div>
-      <div>• lavender_dream (row6, col1)</div>
-      <div>• gray_cloud (row6, col2)</div>
-      <div>• frost_steel (row6, col3)</div>
-      <div>• earth_brown (row7, col1)</div>
-      <div>• royal_violet (row7, col2)</div>
-      <div>• lemon_glow (row7, col3)</div>
-      <div>• arctic_wave (row8, col1)</div>
-      <div>• spicy_coral (row8, col2)</div>
-      <div>• berry_grape (row8, col3)</div>
-      <div>• midnight_violet (row9, col1)</div>
-      <div>• teal_neon (row9, col2)</div>
-      <div>• dark_github (row9, col3)</div>
-      <div>• classic_monokai (row10, col1)</div>
-      <div>• cyber_aqua (row10, col2)</div>
-      <div>• warm_graphite (row10, col3)</div>
-    </div>
-  </details>
-</div>
+```text
+mocha_pink      latte_red        icy_indigo       storm_blue       sky_blue
+sunlight_gold   fresh_green      soft_rose        neutral_cyan     amber_cream
+nature_green    cherry_blossom   ocean_mist       lime_leaf        pastel_pink
+lavender_dream  gray_cloud       frost_steel      earth_brown      royal_violet
+lemon_glow      arctic_wave      spicy_coral      berry_grape      midnight_violet
+teal_neon       dark_github      classic_monokai  cyber_aqua       warm_graphite
+```
 
 ### Component Types
 
-<div align="center">
-  <img src="static/types/heatmap.svg" alt="TO USE ADD THIS (CAN CHANGE NUMBERS AS NEEDED): &components=1&component1_type=heatmap" width="250"/>
-  <img src="static/types/basic.svg" alt="TO USE ADD THIS (CAN CHANGE NUMBERS AS NEEDED): &components=1&component1_type=basic" width="250"/>
-</div>
+| `componentN_type` | What it shows |
+|---|---|
+| `basic` | Total time, daily average, top languages, top projects, most active day |
+| `heatmap` | Daily activity over the last year |
+| `weekly` | Daily activity for the current week |
+| `weekly_avg` | Average activity per weekday |
+| `weekly_langs` | Languages used this week |
+| `weekly_projs` | Projects worked on this week |
+| `all_langs` | All-time language breakdown |
+| `all_projs` | All-time project breakdown |
+| `spedometer` | Coding speed gauge |
 
-<div align="center">
-  <img src="static/types/weekly_bar.svg" alt="TO USE ADD THIS (CAN CHANGE NUMBERS AS NEEDED): &components=1&component1_type=weekly&component1_chart_type=bar" width="250"/>
-  <img src="static/types/weekly_avg_bar.svg" alt="TO USE ADD THIS (CAN CHANGE NUMBERS AS NEEDED): &components=1&component1_type=weekly_avg&component1_chart_type=bar" width="250"/>
-</div>
-
-<div align="center">
-  <img src="static/types/weekly_langs_bar.svg" alt="TO USE ADD THIS (CAN CHANGE NUMBERS AS NEEDED): &components=1&component1_type=weekly_langs&component1_chart_type=bar" width="250"/>
-  <img src="static/types/weekly_projs_bar.svg" alt="TO USE ADD THIS (CAN CHANGE NUMBERS AS NEEDED): &components=1&component1_type=weekly_projs&component1_chart_type=bar" width="250"/>
-  <img src="static/types/all_projs_bar_vertical.svg" alt="TO USE ADD THIS (CAN CHANGE NUMBERS AS NEEDED): &components=1&component1_type=all_projs&component1_chart_type=bar_vertical" width="250"/>
-</div>
-
-<div align="center">
-  <img src="static/types/all_langs_bar_vertical.svg" alt="TO USE ADD THIS (CAN CHANGE NUMBERS AS NEEDED): &components=1&component1_type=all_langs&component1_chart_type=bar_vertical" width="250"/>
-  <img src="static/types/spedometer.svg" alt="TO USE ADD THIS (CAN CHANGE NUMBERS AS NEEDED): &components=1&component1_type=spedometer" width="250"/>
-</div>
-
-<div align="center"> 
-  <details>
-    <summary>Name key for component types</summary>
-    <div style="text-align: left; display: inline-block;">
-      <div>• heatmap (row1, col1)</div>
-      <div>• basic (row1, col2)</div>
-      <div>• weekly (row2, col1)</div>
-      <div>• weekly_avg (row2, col2)</div>
-      <div>• weekly_langs (row3, col1)</div>
-      <div>• weekly_projs (row3, col2)</div>
-      <div>• all_projs (row3, col3)</div>
-      <div>• all_langs (row4, col1)</div>
-      <div>• spedometer (row4, col2)</div>
-    </div>
-  </details>
-</div>
+Example: `?components=1&component1_type=heatmap`
 
 ### Chart Types
 
-<div align="center">
-  <img src="static/chart_types/weekly_bar.svg" alt="TO USE ADD THIS (CAN CHANGE NUMBERS AS NEEDED): &components=1&component1_type=weekly&component1_chart_type=bar" width="250"/>
-  <img src="static/chart_types/weekly_line.svg" alt="TO USE ADD THIS (CAN CHANGE NUMBERS AS NEEDED): &components=1&component1_type=weekly&component1_chart_type=line" width="250"/>
-  <img src="static/chart_types/weekly_area.svg" alt="TO USE ADD THIS (CAN CHANGE NUMBERS AS NEEDED): &components=1&component1_type=weekly&component1_chart_type=area" width="250"/>
-</div>
+| `componentN_chart_type` | Compatible with |
+|---|---|
+| `bar` | Every chart component |
+| `line`, `area` | Everything except `all_langs`, `all_projs` |
+| `bar_vertical` | `all_langs`, `all_projs` only |
+| `radar`, `spiral` | `weekly`, `weekly_avg` only |
+| `donut`, `bubble` | Not available for `weekly_langs`, `weekly_projs` |
 
-<div align="center">
-  <img src="static/chart_types/all_langs_bar_vertical.svg" alt="TO USE ADD THIS (CAN CHANGE NUMBERS AS NEEDED): &components=1&component1_type=all_langs&component1_chart_type=bar_vertical" width="250"/>
-  <img src="static/chart_types/weekly_spiral.svg" alt="TO USE ADD THIS (CAN CHANGE NUMBERS AS NEEDED): &components=1&component1_type=weekly&component1_chart_type=spiral" width="250"/>
-  <img src="static/chart_types/weekly_donut.svg" alt="TO USE ADD THIS (CAN CHANGE NUMBERS AS NEEDED): &components=1&component1_type=weekly&component1_chart_type=donut" width="250"/>
-</div>
-
-<div align="center">
-  <img src="static/chart_types/weekly_radar.svg" alt="TO USE ADD THIS (CAN CHANGE NUMBERS AS NEEDED): &components=1&component1_type=weekly&component1_chart_type=radar" width="250"/>
-  <img src="static/chart_types/weekly_bubble.svg" alt="TO USE ADD THIS (CAN CHANGE NUMBERS AS NEEDED): &components=1&component1_type=weekly&component1_chart_type=bubble" width="250"/>
-</div>
-
-<div align="center"> 
-  <details>
-    <summary>Name key for chart types</summary>
-    <div style="text-align: left; display: inline-block;">
-      <div>• bar (row1, col1)</div>
-      <div>• line (row1, col2)</div>
-      <div>• area (row1, col3)</div>
-      <div>• bar_vertical (row2, col1)</div>
-      <div>• spiral (row2, col2)</div>
-      <div>• donut (row2, col3)</div>
-      <div>• radar (row3, col1)</div>
-      <div>• bubble (row3, col2)</div>
-    </div>
-  </details>
-</div>
+Example: `?components=1&component1_type=weekly&component1_chart_type=donut`
 
 <br/>
 <details>
@@ -370,11 +261,4 @@ https://wakatime-readme-stats.vercel.app/api/wakatimeStats?username=your_wakatim
 | `custom_emojis`          | `spedometer`                           | 5 emojis string                  | Used when label_type includes customEmoji variations.                                 | `component1_custom_emojis=🐢🐇🚀🔥👑`    |
 | `show_high_score`        | `spedometer`                           | `true` / `false`              | Whether to show your highest speed value.                                      | `component1_show_high_score=true`    |
 
-🧾 Notes on chart_type compatibility:
-- bar: in all chart components
-- radar: only in weekly_avg and weekly
-- line, area: not in all_langs, all_projs
-- bar_vertical: only in all_langs, all_projs
-- bubble, donut: not in weekly_langs, weekly_projs
-- spiral: only in weekly, weekly_avg
 </details>

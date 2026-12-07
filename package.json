@@ -1,8 +1,8 @@
 {
-  "name": "wakatime-readme-stats",
+  "name": "hackatime-readme-stats",
   "version": "1.0.0",
   "type": "module",
-  "main": "api/wakatimeStats.js",
+  "main": "api/hackatimeStats.js",
   "scripts": {
     "dev": "vercel dev",
     "start": "node server/server.js"
@@ -15,19 +15,19 @@
     "next": "^16.0.7",
     "node-fetch": "^3.3.2"
   },
-  "description": "project-root/\r ├── api/\r │   └── wakatimeStats.js     # Vercel function entry point\r ├── lib/\r │   ├── heatmapCard.js        # generates SVG for heatmap\r │   └── basicStatsCard.js     # generates SVG for basic stats\r ├── server/\r │   └── server.js             # server code\r ├── package.json\r ├── vercel.json               # config file (optional)",
+  "description": "Kartu statistik Hackatime untuk README: SVG heatmap, aktivitas mingguan, bahasa, project, dan spedometer.",
   "directories": {
     "lib": "lib"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/LauraAllObe/wakatimeReadmeStats.git"
+    "url": "git+https://github.com/LauraAllObe/hackatimeReadmeStats.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/LauraAllObe/wakatimeReadmeStats/issues"
+    "url": "https://github.com/LauraAllObe/hackatimeReadmeStats/issues"
   },
-  "homepage": "https://github.com/LauraAllObe/wakatimeReadmeStats#readme"
+  "homepage": "https://github.com/LauraAllObe/hackatimeReadmeStats#readme"
 }

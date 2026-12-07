@@ -1,0 +1,1294 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>hackatimeReadmeStats — Link Builder</title>
+<meta name="description" content="Susun URL kartu hackatimeReadmeStats: pilih komponen, tema warna, dan opsi tampilan, lalu salin URL atau Markdown-nya." />
+<style>
+  :root {
+    --bg: #f4f2ef;
+    --panel: #ffffff;
+    --line: #e5e0d8;
+    --text: #2d2a26;
+    --muted: #7a7266;
+    --soft: #f7f5f2;
+    --accent: #2d2a26;
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  header {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 30px 24px 6px;
+  }
+
+  header h1 {
+    margin: 0 0 6px;
+    font-size: 21px;
+    letter-spacing: -0.01em;
+  }
+
+  header h1 span {
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    max-width: 760px;
+  }
+
+  header code {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 1px 6px;
+    font-size: 12px;
+  }
+
+  main {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 18px 24px 60px;
+    display: grid;
+    grid-template-columns: 400px minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+  }
+
+  @media (max-width: 940px) {
+    main { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+  }
+
+  .group + .group {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px dashed var(--line);
+  }
+
+  .group > h2 {
+    margin: 0 0 12px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
+  .field {
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .field:last-child { margin-bottom: 0; }
+
+  .field > span {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  input[type="text"],
+  input[type="number"],
+  select {
+    width: 100%;
+    padding: 8px 10px;
+    font: inherit;
+    font-size: 13px;
+    color: var(--text);
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    outline: none;
+  }
+
+  input[type="text"]:focus,
+  input[type="number"]:focus,
+  select:focus {
+    border-color: #b9b1a5;
+    background: #fff;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .colors {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .color-field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+
+  .color-field input[type="color"] {
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: none;
+    cursor: pointer;
+    flex: none;
+  }
+
+  .color-field span {
+    font-size: 12px;
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .comp {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px;
+    background: var(--soft);
+  }
+
+  .comp + .comp { margin-top: 10px; }
+
+  .comp-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .comp-head .idx {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    color: var(--muted);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+  }
+
+  .comp-head select { background: #fff; }
+
+  .icon-btn {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    line-height: 1;
+    color: var(--muted);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    cursor: pointer;
+  }
+
+  .icon-btn:hover { color: var(--text); border-color: #cdc6bb; }
+  .icon-btn:disabled { opacity: 0.4; cursor: default; }
+
+  .comp-fields {
+    margin-top: 9px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .comp-fields:empty { display: none; }
+
+  .comp-fields label {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .comp-fields select,
+  .comp-fields input { margin-top: 3px; }
+  .comp-fields input[type="color"] { width: 100%; height: 30px; padding: 2px; cursor: pointer; }
+  .comp-fields .span-2 { grid-column: 1 / -1; }
+
+  .comp-bools {
+    margin-top: 9px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 10px;
+  }
+
+  .comp-bools:empty { display: none; }
+
+  .comp-bools .bool {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    color: var(--text);
+  }
+
+  .comp-bools input { width: 13px; height: 13px; accent-color: var(--accent); flex: none; }
+
+  .btn {
+    padding: 8px 12px;
+    font: inherit;
+    font-size: 13px;
+    color: var(--text);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .btn:hover { border-color: #cdc6bb; }
+
+  .btn.primary {
+    color: #fff;
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .btn.primary:hover { opacity: 0.9; }
+
+  .btn.block { width: 100%; }
+
+  .ghost {
+    padding: 0;
+    font: inherit;
+    font-size: 12px;
+    color: var(--muted);
+    background: none;
+    border: 0;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
+  .checks { display: grid; gap: 8px; }
+
+  .check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+  }
+
+  .check input { width: 15px; height: 15px; accent-color: var(--accent); }
+
+  .preview-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .preview-head h2 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .switcher { display: flex; gap: 4px; }
+
+  .switcher button {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    border: 1px solid var(--line);
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .switcher button[data-bg="light"] { background: #ffffff; }
+  .switcher button[data-bg="dark"] { background: #0d1117; }
+  .switcher button.active { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  .stage {
+    display: grid;
+    place-items: center;
+    min-height: 260px;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: auto;
+    transition: background 0.15s ease;
+  }
+
+  .stage[data-bg="light"] { background: #ffffff; }
+  .stage[data-bg="dark"] { background: #0d1117; }
+  .stage img { max-width: 100%; height: auto; display: block; }
+
+  .stage .status,
+  .stage .error {
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+    max-width: 340px;
+  }
+
+  .stage .error { color: #b42318; }
+
+  .output {
+    margin-top: 16px;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+
+  .tab {
+    padding: 5px 10px;
+    font: inherit;
+    font-size: 12px;
+    color: var(--muted);
+    background: none;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+
+  .tab.active {
+    color: var(--text);
+    background: var(--soft);
+    border-color: var(--line);
+  }
+
+  .output-row {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  .output code {
+    flex: 1;
+    min-width: 0;
+    display: block;
+    padding: 10px 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--text);
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    max-height: 130px;
+    overflow: auto;
+  }
+
+  .hint {
+    margin: 10px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .hint a { color: inherit; }
+
+  .hint code { color: var(--text); }
+</style>
+</head>
+<body>
+<header>
+  <h1>hackatimeReadmeStats <span>— Link Builder</span></h1>
+  <p>
+    Susun kartu Hackatime untuk README. URL yang dihasilkan memakai domain halaman ini
+    (<code id="origin-label">…</code>) dan langsung siap dipakai sebagai gambar.
+  </p>
+</header>
+
+<main>
+  <div>
+    <section class="panel controls">
+      <div class="group">
+        <h2>Dasar</h2>
+
+        <label class="field">
+          <span>Base URL</span>
+          <input type="text" id="base" spellcheck="false" />
+        </label>
+
+        <div class="row">
+          <label class="field">
+            <span>Username (opsional)</span>
+            <input type="text" id="username" placeholder="username / Slack ID" spellcheck="false" />
+          </label>
+          <label class="field">
+            <span>Title prefix</span>
+            <input type="text" id="title-prefix" placeholder="mis. Budi" spellcheck="false" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Font family</span>
+          <input type="text" id="font" value="Calibri" spellcheck="false" />
+        </label>
+
+        <p class="hint">
+          API key dibaca dari <code>HACKATIME_API_KEY</code> di server, jadi URL kartu tidak memuat kredensial.
+        </p>
+      </div>
+
+      <div class="group">
+        <h2>Warna</h2>
+
+        <label class="field">
+          <span>Tema siap pakai</span>
+          <select id="theme">
+            <option value="">Custom (tanpa tema)</option>
+          </select>
+        </label>
+
+        <div class="colors">
+          <div class="color-field"><input type="color" id="bg_color" /><span>bg_color</span></div>
+          <div class="color-field"><input type="color" id="title_color" /><span>title_color</span></div>
+          <div class="color-field"><input type="color" id="text_color" /><span>text_color</span></div>
+          <div class="color-field"><input type="color" id="logo_color" /><span>logo_color</span></div>
+          <div class="color-field"><input type="color" id="border_color" /><span>border_color</span></div>
+        </div>
+
+        <p class="hint">
+          Warna khusus hanya ikut terkirim bila berbeda dari default. Mengubah warna melepas tema.
+          <button class="ghost" id="reset-colors" type="button">Kembalikan warna default</button>
+        </p>
+      </div>
+
+      <div class="group">
+        <h2>Kartu</h2>
+        <div id="components"></div>
+        <button class="btn block" id="add-component" type="button" style="margin-top:10px">+ Tambah kartu</button>
+        <p class="hint">Maksimal 10 kartu. Header otomatis tampil saat kartu lebih dari satu.</p>
+      </div>
+
+      <div class="group">
+        <h2>Tampilan</h2>
+        <div class="row">
+          <label class="field">
+            <span>border_width</span>
+            <input type="number" id="border-width" min="0" max="10" step="1" value="2" />
+          </label>
+          <label class="field">
+            <span>border_radius</span>
+            <input type="number" id="border-radius" min="0" max="40" step="1" value="10" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Header (logo + judul)</span>
+          <select id="show-header">
+            <option value="auto">Auto (tampil jika lebih dari 1 kartu)</option>
+            <option value="true">Selalu tampil</option>
+            <option value="false">Sembunyikan</option>
+          </select>
+        </label>
+
+        <div class="checks">
+          <label class="check"><input type="checkbox" id="scale" checked /> <span><code>scale</code> — samakan lebar semua kartu</span></label>
+          <label class="check"><input type="checkbox" id="show-logo" checked /> <span><code>show_logo</code> — tampilkan logo Hackatime</span></label>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <div class="preview-head">
+      <h2>Pratinjau</h2>
+      <div class="switcher" role="group" aria-label="Latar pratinjau">
+        <button type="button" data-bg="light" class="active" title="Latar terang"></button>
+        <button type="button" data-bg="dark" title="Latar gelap"></button>
+      </div>
+    </div>
+
+    <div class="stage" id="stage" data-bg="light">
+      <div class="status" id="placeholder">Memuat…</div>
+    </div>
+
+    <div class="output">
+      <div class="tabs" role="tablist">
+        <button class="tab active" type="button" data-mode="url">URL</button>
+        <button class="tab" type="button" data-mode="md">Markdown</button>
+        <button class="tab" type="button" data-mode="html">HTML</button>
+      </div>
+
+      <div class="output-row">
+        <code id="output"></code>
+        <button class="btn primary" id="copy" type="button">Salin</button>
+      </div>
+
+      <p class="hint">
+        Tempel URL ini di README, atau pakai tab Markdown/HTML.
+        <a id="open-link" href="#" target="_blank" rel="noopener">Buka di tab baru</a>
+      </p>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (selector) { return document.querySelector(selector); };
+
+  var DEFAULT_COLORS = {
+    bg_color: '#f8f6f3',
+    title_color: '#2d2a26',
+    text_color: '#5f574f',
+    logo_color: '#7a7266',
+    border_color: '#dcd7ce'
+  };
+
+  var COLOR_KEYS = Object.keys(DEFAULT_COLORS);
+
+  var FALLBACK_THEMES = [
+    'mocha_pink', 'latte_red', 'icy_indigo', 'storm_blue', 'sky_blue',
+    'sunlight_gold', 'fresh_green', 'soft_rose', 'neutral_cyan', 'amber_cream',
+    'nature_green', 'cherry_blossom', 'ocean_mist', 'lime_leaf', 'pastel_pink',
+    'lavender_dream', 'gray_cloud', 'frost_steel', 'earth_brown', 'royal_violet',
+    'lemon_glow', 'arctic_wave', 'spicy_coral', 'berry_grape', 'midnight_violet',
+    'teal_neon', 'dark_github', 'classic_monokai', 'cyber_aqua', 'warm_graphite'
+  ];
+
+  var DAY_NAMES = {
+    '-7': '7 hari terakhir',
+    mo: 'Senin', tu: 'Selasa', we: 'Rabu', th: 'Kamis', fr: 'Jumat', sa: 'Sabtu', su: 'Minggu'
+  };
+
+  var BOOL_LABELS = {
+    hide_title: 'Sembunyikan judul',
+    hide_legend: 'Sembunyikan legenda',
+    hide_total: 'Sembunyikan total',
+    hide_time: 'Sembunyikan durasi',
+    hide_percentage: 'Sembunyikan persentase',
+    y_axis: 'Tampilkan sumbu Y',
+    y_axis_label: 'Label sumbu Y',
+    mixed_colors: 'Warna bertingkat',
+    chart_curved_line: 'Garis melengkung',
+    show_high_score: 'Tandai rekor tertinggi',
+    hide_total_time: 'Sembunyikan total waktu',
+    hide_daily_average: 'Sembunyikan rata-rata harian',
+    hide_languages: 'Sembunyikan bahasa',
+    hide_projects: 'Sembunyikan project',
+    hide_most_active_day: 'Sembunyikan hari teraktif'
+  };
+
+  var WEEKLY_CHARTS = ['bar', 'line', 'area', 'radar', 'donut', 'bubble', 'spiral'];
+  var BREAKDOWN_CHARTS = ['bar', 'line', 'area'];
+  var ALLTIME_CHARTS = ['bar', 'bar_vertical'];
+
+  var WEEKLY_BOOLS = [
+    'hide_title', 'hide_total', 'hide_time', 'hide_percentage',
+    'hide_legend', 'y_axis', 'y_axis_label', 'mixed_colors', 'chart_curved_line'
+  ];
+
+  // Default mengikuti handler di api/hackatimeStats.js, supaya parameter yang
+  // memang default tidak ikut ditulis ke URL.
+  var TYPES = {
+    basic: {
+      label: 'basic — total, rata-rata, bahasa, project',
+      charts: [],
+      fields: [],
+      bools: ['hide_total_time', 'hide_daily_average', 'hide_languages', 'hide_projects', 'hide_most_active_day'],
+      defaults: {}
+    },
+    heatmap: {
+      label: 'heatmap — aktivitas setahun',
+      charts: [],
+      fields: ['start_day', 'heading_type', 'heatmap_color'],
+      bools: ['hide_title'],
+      defaults: { start_day: 'mo', heading_type: 'friendly' }
+    },
+    weekly: {
+      label: 'weekly — aktivitas 7 hari',
+      charts: WEEKLY_CHARTS,
+      fields: ['start_day', 'heading_type'],
+      bools: WEEKLY_BOOLS,
+      defaults: {
+        chart_type: 'bar', chart_curved_line: true, start_day: '-7', heading_type: 'friendly',
+        hide_title: false, hide_legend: false, hide_total: false, hide_time: false,
+        hide_percentage: false, y_axis: false, y_axis_label: false, mixed_colors: false
+      }
+    },
+    weekly_avg: {
+      label: 'weekly_avg — rata-rata per hari',
+      charts: WEEKLY_CHARTS,
+      fields: ['start_day', 'heading_type'],
+      bools: WEEKLY_BOOLS,
+      defaults: {
+        chart_type: 'bar', chart_curved_line: true, start_day: 'mo', heading_type: 'friendly',
+        hide_title: false, hide_legend: false, hide_total: false, hide_time: false,
+        hide_percentage: false, y_axis: false, y_axis_label: false, mixed_colors: false
+      }
+    },
+    weekly_langs: {
+      label: 'weekly_langs — bahasa minggu ini',
+      charts: BREAKDOWN_CHARTS,
+      fields: ['start_day', 'heading_type'],
+      bools: WEEKLY_BOOLS,
+      defaults: {
+        chart_type: 'bar', chart_curved_line: true, start_day: '-7', heading_type: 'friendly',
+        hide_title: false, hide_legend: false, hide_total: false, hide_time: true,
+        hide_percentage: true, y_axis: true, y_axis_label: true, mixed_colors: false
+      }
+    },
+    weekly_projs: {
+      label: 'weekly_projs — project minggu ini',
+      charts: BREAKDOWN_CHARTS,
+      fields: ['start_day', 'heading_type'],
+      bools: WEEKLY_BOOLS,
+      defaults: {
+        chart_type: 'bar', chart_curved_line: true, start_day: '-7', heading_type: 'friendly',
+        hide_title: false, hide_legend: false, hide_total: false, hide_time: true,
+        hide_percentage: true, y_axis: true, y_axis_label: true, mixed_colors: false
+      }
+    },
+    all_langs: {
+      label: 'all_langs — bahasa all-time',
+      charts: ALLTIME_CHARTS,
+      fields: ['num_langs', 'heading_type'],
+      bools: ['hide_title', 'hide_total', 'hide_time', 'hide_percentage', 'hide_legend', 'y_axis', 'y_axis_label', 'mixed_colors'],
+      defaults: {
+        chart_type: 'bar_vertical', heading_type: 'friendly', num_langs: '10',
+        hide_title: false, hide_legend: false, hide_total: false, hide_time: false,
+        hide_percentage: false, y_axis: false, y_axis_label: false, mixed_colors: false
+      }
+    },
+    all_projs: {
+      label: 'all_projs — project all-time',
+      charts: ALLTIME_CHARTS,
+      fields: ['num_projs', 'heading_type'],
+      bools: ['hide_title', 'hide_total', 'hide_time', 'hide_percentage', 'hide_legend', 'y_axis', 'y_axis_label', 'mixed_colors'],
+      defaults: {
+        chart_type: 'bar_vertical', heading_type: 'friendly', num_projs: '10',
+        hide_title: false, hide_legend: false, hide_total: false, hide_time: false,
+        hide_percentage: false, y_axis: false, y_axis_label: false, mixed_colors: false
+      }
+    },
+    spedometer: {
+      label: 'spedometer — kecepatan hari ini',
+      charts: [],
+      fields: ['difficulty', 'label_type', 'custom_emojis'],
+      bools: ['show_high_score'],
+      defaults: { difficulty: 'medium', label_type: 'standard', show_high_score: true }
+    }
+  };
+
+  var DIFFICULTIES = [
+    ['', 'Default (medium)'],
+    ['self', 'self'],
+    ['easy', 'easy'],
+    ['medium', 'medium'],
+    ['hard', 'hard']
+  ];
+
+  var LABEL_TYPES = [
+    ['', 'Default (standard)'],
+    ['standard', 'standard'],
+    ['emoji', 'emoji'],
+    ['game', 'game'],
+    ['emojiStandard', 'emojiStandard'],
+    ['emojiGame', 'emojiGame'],
+    ['customEmoji', 'customEmoji'],
+    ['customEmojiStandard', 'customEmojiStandard'],
+    ['customEmojiGame', 'customEmojiGame']
+  ];
+
+  var HEADING_TYPES = [
+    ['', 'Default (friendly)'],
+    ['friendly', 'friendly'],
+    ['compact', 'compact']
+  ];
+
+  function normalizeBase(value) {
+    var base = String(value || '').trim();
+    if (!base || base === 'null' || base === 'file://') {
+      base = 'http://localhost:3000';
+    }
+    if (!/^https?:\/\//i.test(base)) base = 'https://' + base;
+    return base.replace(/\/+$/, '');
+  }
+
+  function hex(value) {
+    return String(value || '').replace(/^#/, '').toLowerCase();
+  }
+
+  function originFromLocation() {
+    if (location.protocol === 'http:' || location.protocol === 'https:') {
+      return location.origin;
+    }
+    return 'http://localhost:3000';
+  }
+
+  function newComponent(type) {
+    return { type: type || 'basic', values: {} };
+  }
+
+  function defaultsFor(type) {
+    return (TYPES[type] || TYPES.basic).defaults;
+  }
+
+  function valueFor(component, key) {
+    if (Object.prototype.hasOwnProperty.call(component.values, key)) {
+      return component.values[key];
+    }
+    var defaults = defaultsFor(component.type);
+    return Object.prototype.hasOwnProperty.call(defaults, key) ? defaults[key] : '';
+  }
+
+  var state = {
+    base: originFromLocation(),
+    username: '',
+    titlePrefix: '',
+    font: 'Calibri',
+    theme: '',
+    colors: Object.assign({}, DEFAULT_COLORS),
+    borderWidth: 2,
+    borderRadius: 10,
+    scale: true,
+    showHeader: 'auto',
+    showLogo: true,
+    mode: 'url',
+    components: [newComponent('basic')]
+  };
+
+  var themeData = {};
+  var timer = null;
+  var previewToken = 0;
+
+  function pushParam(parts, key, value) {
+    parts.push(encodeURIComponent(key) + '=' + encodeURIComponent(value));
+  }
+
+  function pushComponentOptions(parts, type, index, component) {
+    var n = index + 1;
+    var spec = TYPES[type];
+    if (!spec) return;
+
+    pushParam(parts, 'component' + n + '_type', type);
+
+    if (spec.charts.length) {
+      var chart = component.values.chart_type || spec.defaults.chart_type;
+      if (chart && chart !== spec.defaults.chart_type) {
+        pushParam(parts, 'component' + n + '_chart_type', chart);
+      }
+    }
+
+    if (component.values.chart_color) {
+      pushParam(parts, 'component' + n + '_chart_color', hex(component.values.chart_color));
+    }
+
+    if (type === 'heatmap' && component.values.heatmap_color) {
+      pushParam(parts, 'component' + n + '_heatmap_color', hex(component.values.heatmap_color));
+    }
+
+    spec.fields.forEach(function (field) {
+      if (field === 'chart_type' || field === 'chart_color' || field === 'heatmap_color') return;
+      var value = component.values[field];
+      if (value === undefined || value === '' || value === null) return;
+      pushParam(parts, 'component' + n + '_' + field, value);
+    });
+
+    var defaults = spec.defaults;
+    spec.bools.forEach(function (key) {
+      if (!Object.prototype.hasOwnProperty.call(component.values, key)) return;
+      var value = component.values[key];
+      if (!Object.prototype.hasOwnProperty.call(defaults, key)) {
+        // Tanpa default dari server, hanya nilai true yang perlu dikirim.
+        if (value) pushParam(parts, 'component' + n + '_' + key, 'true');
+        return;
+      }
+      if (value !== defaults[key]) {
+        pushParam(parts, 'component' + n + '_' + key, value ? 'true' : 'false');
+      }
+    });
+  }
+
+  function buildUrl() {
+    var base = normalizeBase(state.base);
+    var parts = [];
+    var count = state.components.length;
+
+    pushParam(parts, 'components', count);
+
+    state.components.forEach(function (component, index) {
+      pushComponentOptions(parts, component.type, index, component);
+    });
+
+    if (state.theme) {
+      pushParam(parts, 'theme', state.theme);
+    } else {
+      COLOR_KEYS.forEach(function (key) {
+        if (hex(state.colors[key]) !== hex(DEFAULT_COLORS[key])) {
+          pushParam(parts, key, hex(state.colors[key]));
+        }
+      });
+    }
+
+    if (state.font && state.font !== 'Calibri') pushParam(parts, 'font_family', state.font);
+    if (state.titlePrefix) pushParam(parts, 'title_prefix', state.titlePrefix);
+    if (state.username) pushParam(parts, 'username', state.username);
+
+    if (Number(state.borderWidth) !== 2) pushParam(parts, 'border_width', state.borderWidth);
+    if (Number(state.borderRadius) !== 10) pushParam(parts, 'border_radius', state.borderRadius);
+
+    if (state.scale) pushParam(parts, 'scale', 'true');
+
+    var autoHeader = count > 1;
+    if (state.showHeader === 'true' && !autoHeader) pushParam(parts, 'show_header', 'true');
+    if (state.showHeader === 'false' && autoHeader) pushParam(parts, 'show_header', 'false');
+
+    if (!state.showLogo) pushParam(parts, 'show_logo', 'false');
+
+    return base + '/api/hackatimeStats?' + parts.join('&');
+  }
+
+  function outputText() {
+    var url = buildUrl();
+    if (state.mode === 'md') return '![Hackatime stats](' + url + ')';
+    if (state.mode === 'html') return '<img src="' + url + '" alt="Hackatime stats" />';
+    return url;
+  }
+
+  function updateOutput() {
+    $('#output').textContent = outputText();
+    $('#open-link').href = buildUrl();
+  }
+
+  function refresh() {
+    updateOutput();
+    schedulePreview();
+  }
+
+  function schedulePreview() {
+    clearTimeout(timer);
+    timer = setTimeout(renderPreview, 350);
+  }
+
+  function renderPreview() {
+    var stage = $('#stage');
+    var token = ++previewToken;
+
+    stage.innerHTML = '<div class="status">Memuat kartu…</div>';
+
+    var img = document.createElement('img');
+    img.alt = 'Pratinjau kartu Hackatime';
+
+    img.onload = function () {
+      if (token !== previewToken) return;
+      stage.innerHTML = '';
+      stage.appendChild(img);
+    };
+
+    img.onerror = function () {
+      if (token !== previewToken) return;
+      stage.innerHTML = '';
+      var error = document.createElement('div');
+      error.className = 'error';
+      error.textContent = 'Kartu gagal dimuat. Pastikan HACKATIME_API_KEY sudah diisi di server, lalu muat ulang halaman.';
+      stage.appendChild(error);
+    };
+
+    img.src = buildUrl();
+  }
+
+  function option(values, selected) {
+    return values.map(function (value) {
+      var val = Array.isArray(value) ? value[0] : value;
+      var label = Array.isArray(value) ? value[1] : value;
+      return '<option value="' + val + '"' + (val === selected ? ' selected' : '') + '>' + label + '</option>';
+    }).join('');
+  }
+
+  function renderComponents() {
+    var wrap = $('#components');
+    wrap.innerHTML = '';
+
+    state.components.forEach(function (component, index) {
+      var spec = TYPES[component.type] || TYPES.basic;
+      var card = document.createElement('div');
+      card.className = 'comp';
+      card.setAttribute('data-index', String(index));
+
+      var typeOptions = Object.keys(TYPES).map(function (type) {
+        return '<option value="' + type + '"' + (type === component.type ? ' selected' : '') + '>' +
+          TYPES[type].label + '</option>';
+      }).join('');
+
+      var fields = '';
+
+      if (spec.charts.length) {
+        var charts = [['', 'Default (' + spec.defaults.chart_type + ')']].concat(spec.charts);
+        fields += '<label>chart_type<select data-opt="chart_type">' + option(charts, component.values.chart_type || '') + '</select></label>';
+        fields += '<label>chart_color<input type="color" data-opt="chart_color" value="' +
+          (component.values.chart_color || '#9c8f80') + '" /></label>';
+      }
+
+      spec.fields.forEach(function (field) {
+        if (field === 'chart_type' || field === 'chart_color') return;
+
+        if (field === 'start_day') {
+          // heatmap hanya membedakan awal minggu Senin/Minggu; kartu lain menerima
+          // semua hari dan '-7' sebagai jendela bergulir (nilai default).
+          var dayKeys = Object.keys(DAY_NAMES).filter(function (key) {
+            if (key === '-7') return false;
+            if (component.type === 'heatmap') return key === 'mo' || key === 'su';
+            return true;
+          });
+          var defaultDay = DAY_NAMES[spec.defaults.start_day] || 'server';
+          var dayChoices = [['', 'Default (' + defaultDay + ')']].concat(dayKeys.map(function (key) {
+            return [key, DAY_NAMES[key]];
+          }));
+          fields += '<label>start_day<select data-opt="start_day">' + option(dayChoices, component.values.start_day || '') + '</select></label>';
+        } else if (field === 'heading_type') {
+          fields += '<label>heading_type<select data-opt="heading_type">' + option(HEADING_TYPES, component.values.heading_type || '') + '</select></label>';
+        } else if (field === 'difficulty') {
+          fields += '<label>difficulty<select data-opt="difficulty">' + option(DIFFICULTIES, component.values.difficulty || '') + '</select></label>';
+        } else if (field === 'label_type') {
+          fields += '<label>label_type<select data-opt="label_type">' + option(LABEL_TYPES, component.values.label_type || '') + '</select></label>';
+        } else if (field === 'heatmap_color') {
+          fields += '<label>heatmap_color<input type="color" data-opt="heatmap_color" value="' +
+            (component.values.heatmap_color || '#9c8f80') + '" /></label>';
+        } else if (field === 'custom_emojis') {
+          fields += '<label class="span-2">custom_emojis<input type="text" data-opt="custom_emojis" placeholder="🐢🐇🚀🔥👑" value="' +
+            (component.values.custom_emojis || '') + '" /></label>';
+        } else if (field === 'num_langs' || field === 'num_projs') {
+          fields += '<label>' + field + '<input type="number" data-opt="' + field + '" min="1" max="15" value="' +
+            (component.values[field] || '') + '" placeholder="10" /></label>';
+        }
+      });
+
+      var bools = spec.bools.map(function (key) {
+        var checked = valueFor(component, key) === true;
+        return '<label class="bool"><input type="checkbox" data-bool="' + key + '"' +
+          (checked ? ' checked' : '') + ' /> <span>' + BOOL_LABELS[key] + '</span></label>';
+      }).join('');
+
+      card.innerHTML =
+        '<div class="comp-head">' +
+          '<span class="idx">' + (index + 1) + '</span>' +
+          '<select data-role="type">' + typeOptions + '</select>' +
+          '<button class="icon-btn" type="button" data-role="up" title="Naikkan"' +
+            (index === 0 ? ' disabled' : '') + '>↑</button>' +
+          '<button class="icon-btn" type="button" data-role="down" title="Turunkan"' +
+            (index === state.components.length - 1 ? ' disabled' : '') + '>↓</button>' +
+          '<button class="icon-btn" type="button" data-role="remove" title="Hapus"' +
+            (state.components.length === 1 ? ' disabled' : '') + '>×</button>' +
+        '</div>' +
+        '<div class="comp-fields">' + fields + '</div>' +
+        '<div class="comp-bools">' + bools + '</div>';
+
+      wrap.appendChild(card);
+    });
+  }
+
+  function clearDerivedValues(component) {
+    component.values = {};
+  }
+
+  function bindComponents() {
+    var wrap = $('#components');
+
+    wrap.addEventListener('change', function (event) {
+      var card = event.target.closest('.comp');
+      if (!card) return;
+      var component = state.components[Number(card.getAttribute('data-index'))];
+      if (!component) return;
+
+      var target = event.target;
+
+      if (target.getAttribute('data-role') === 'type') {
+        component.type = target.value;
+        clearDerivedValues(component);
+        renderComponents();
+        refresh();
+        return;
+      }
+
+      var opt = target.getAttribute('data-opt');
+      if (opt) {
+        if (target.type === 'checkbox') {
+          component.values[opt] = target.checked;
+        } else if (target.value === '') {
+          delete component.values[opt];
+        } else if (opt === 'num_langs' || opt === 'num_projs') {
+          var n = Math.max(1, Math.min(15, Number(target.value) || 10));
+          component.values[opt] = String(n);
+        } else {
+          component.values[opt] = target.value;
+        }
+        refresh();
+        return;
+      }
+
+      var boolKey = target.getAttribute('data-bool');
+      if (boolKey) {
+        component.values[boolKey] = target.checked;
+        refresh();
+      }
+    });
+
+    wrap.addEventListener('input', function (event) {
+      var target = event.target;
+      var card = event.target.closest('.comp');
+      if (!card) return;
+      var component = state.components[Number(card.getAttribute('data-index'))];
+      if (!component) return;
+
+      var opt = target.getAttribute('data-opt');
+      if (opt === 'custom_emojis') {
+        if (target.value) component.values.custom_emojis = target.value;
+        else delete component.values.custom_emojis;
+        refresh();
+      }
+      if (opt === 'chart_color' || opt === 'heatmap_color') {
+        component.values[opt] = target.value;
+        refresh();
+      }
+      if (opt === 'num_langs' || opt === 'num_projs') {
+        if (target.value) component.values[opt] = target.value;
+        else delete component.values[opt];
+        refresh();
+      }
+    });
+
+    wrap.addEventListener('click', function (event) {
+      var button = event.target.closest('button[data-role]');
+      if (!button || button.disabled) return;
+
+      var card = button.closest('.comp');
+      var index = Number(card.getAttribute('data-index'));
+      var role = button.getAttribute('data-role');
+
+      if (role === 'remove' && state.components.length > 1) {
+        state.components.splice(index, 1);
+      } else if (role === 'up' && index > 0) {
+        state.components.splice(index - 1, 0, state.components.splice(index, 1)[0]);
+      } else if (role === 'down' && index < state.components.length - 1) {
+        state.components.splice(index + 1, 0, state.components.splice(index, 1)[0]);
+      } else {
+        return;
+      }
+
+      renderComponents();
+      refresh();
+    });
+  }
+
+  function themeOptions(names) {
+    var select = $('#theme');
+    select.innerHTML = '<option value="">Custom (tanpa tema)</option>';
+    names.forEach(function (name) {
+      var opt = document.createElement('option');
+      opt.value = name;
+      opt.textContent = name;
+      select.appendChild(opt);
+    });
+    select.value = state.theme;
+  }
+
+  function applyThemeColors(name) {
+    var data = themeData[name];
+    if (!data) return;
+    COLOR_KEYS.forEach(function (key) {
+      if (data[key]) state.colors[key] = '#' + hex(data[key]);
+    });
+    COLOR_KEYS.forEach(function (key) {
+      $('#' + key).value = state.colors[key];
+    });
+  }
+
+  function resetColors() {
+    state.colors = Object.assign({}, DEFAULT_COLORS);
+    COLOR_KEYS.forEach(function (key) {
+      $('#' + key).value = state.colors[key];
+    });
+  }
+
+  function bindField(id, apply) {
+    var element = $('#' + id);
+    element.addEventListener('input', function () {
+      apply(element.value);
+      refresh();
+    });
+  }
+
+  function init() {
+    $('#origin-label').textContent = originFromLocation();
+    $('#base').value = state.base;
+
+    COLOR_KEYS.forEach(function (key) {
+      $('#' + key).value = state.colors[key];
+    });
+
+    themeOptions(FALLBACK_THEMES);
+
+    if (typeof fetch === 'function') {
+      try {
+        fetch(new URL('static/color_themes.json', location.href).toString())
+          .then(function (response) {
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            return response.json();
+          })
+          .then(function (themes) {
+            if (!Array.isArray(themes) || !themes.length) return;
+            themes.forEach(function (theme) {
+              if (theme && theme.theme_name) themeData[theme.theme_name] = theme;
+            });
+            themeOptions(themes.map(function (theme) { return theme.theme_name; }));
+            if (state.theme) applyThemeColors(state.theme);
+          })
+          .catch(function () {
+            // Nama tema tetap bisa dipakai lewat ?theme= walau daftar warna gagal dimuat.
+          });
+      } catch (error) {
+        // fetch tidak tersedia; pilihan tema tetap berfungsi.
+      }
+    }
+
+    $('#theme').addEventListener('change', function () {
+      state.theme = this.value;
+      if (state.theme) {
+        applyThemeColors(state.theme);
+      } else {
+        resetColors();
+      }
+      refresh();
+    });
+
+    COLOR_KEYS.forEach(function (key) {
+      $('#' + key).addEventListener('input', function () {
+        state.colors[key] = this.value;
+        if (state.theme) {
+          state.theme = '';
+          $('#theme').value = '';
+        }
+        refresh();
+      });
+    });
+
+    $('#reset-colors').addEventListener('click', function () {
+      state.theme = '';
+      $('#theme').value = '';
+      resetColors();
+      refresh();
+    });
+
+    bindField('base', function (value) { state.base = value; });
+    bindField('username', function (value) { state.username = value.trim(); });
+    bindField('title-prefix', function (value) { state.titlePrefix = value; });
+    bindField('font', function (value) { state.font = value.trim() || 'Calibri'; });
+    bindField('border-width', function (value) { state.borderWidth = value; });
+    bindField('border-radius', function (value) { state.borderRadius = value; });
+
+    $('#show-header').addEventListener('change', function () {
+      state.showHeader = this.value;
+      refresh();
+    });
+
+    $('#scale').addEventListener('change', function () {
+      state.scale = this.checked;
+      refresh();
+    });
+
+    $('#show-logo').addEventListener('change', function () {
+      state.showLogo = this.checked;
+      refresh();
+    });
+
+    $('#add-component').addEventListener('click', function () {
+      if (state.components.length >= 10) return;
+      state.components.push(newComponent('heatmap'));
+      renderComponents();
+      refresh();
+    });
+
+    document.querySelectorAll('.tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        document.querySelectorAll('.tab').forEach(function (other) {
+          other.classList.remove('active');
+        });
+        tab.classList.add('active');
+        state.mode = tab.getAttribute('data-mode');
+        updateOutput();
+      });
+    });
+
+    $('#copy').addEventListener('click', function () {
+      var button = this;
+      var text = outputText();
+
+      var done = function () {
+        button.textContent = 'Tersalin';
+        setTimeout(function () { button.textContent = 'Salin'; }, 1400);
+      };
+
+      var fallback = function () {
+        var area = document.createElement('textarea');
+        area.value = text;
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        try { document.execCommand('copy'); done(); } catch (error) { /* dibiarkan */ }
+        document.body.removeChild(area);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else {
+        fallback();
+      }
+    });
+
+    document.querySelectorAll('.switcher button').forEach(function (button) {
+      button.addEventListener('click', function () {
+        document.querySelectorAll('.switcher button').forEach(function (other) {
+          other.classList.remove('active');
+        });
+        button.classList.add('active');
+        $('#stage').setAttribute('data-bg', button.getAttribute('data-bg'));
+      });
+    });
+
+    bindComponents();
+    renderComponents();
+    refresh();
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
